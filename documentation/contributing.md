@@ -34,6 +34,12 @@ npm run format:check
 npm run build
 ```
 
+When a change should not alter the rendered site, keep a baseline build and compare:
+
+```bash
+npm run check:parity -- <baseline-dist> dist
+```
+
 For content or template cleanup, also search for personal references and stale file names.
 
 The GitHub Actions workflow in `.github/workflows/build.yml` runs the same formatting and build checks on pushes and pull requests to `main`.

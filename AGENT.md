@@ -11,6 +11,7 @@ This is an Astro portfolio and blog template. The site is static, with portfolio
 - `npm run preview` - preview the production build locally.
 - `npm run format` - format the repository with Prettier.
 - `npm run format:check` - check formatting without writing changes.
+- `npm run check:parity -- <baseline-dist> dist` - compare a build against a baseline build.
 
 ## Repository Structure
 
@@ -42,3 +43,4 @@ Before finishing code changes, run the smallest useful checks:
 
 - `npm run format:check` for formatting-only or content changes.
 - `npm run build` for Astro component, page, style, or data shape changes.
+- `npm run check:parity -- <baseline-dist> dist` when a change should not alter the rendered site.
