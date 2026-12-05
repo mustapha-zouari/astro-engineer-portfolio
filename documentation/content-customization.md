@@ -25,7 +25,7 @@ Use a single `.ts` file for compact domains. Use a directory package when a doma
 Edit `src/data/site.ts` for cross-site values:
 
 - `firstName`, `lastName`, `fullName`, `role`, `title`, `description`, `author`, and `keywords`
-- `siteUrl` for your production URL
+- `siteUrl` for your production URL, used by `astro.config.mjs` as the canonical site URL
 - `profileImage`, `profileImageAlt`, `resumePath`, and `resumeDownloadName`
 - `navigation` labels and links
 - `openToWork` and `openToWorkLabel` for the optional profile badge
