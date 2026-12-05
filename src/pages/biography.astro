@@ -8,7 +8,7 @@ import { siteConfig } from '../data/site';
 
 <MainLayout
     title={`${siteConfig.fullName} - ${biographyData.profile.pageTitleSuffix}`}
-    description={`${biographyData.profile.pageDescriptionPrefix} ${siteConfig.fullName}, ${siteConfig.role}`}
+    description={`${biographyData.profile.pageDescriptionPrefix} ${siteConfig.fullName}, ${biographyData.profile.pageDescriptionRole}`}
 >
     <div class="cv-container">
         <header class="cv-header">
@@ -18,7 +18,7 @@ import { siteConfig } from '../data/site';
                 </div>
                 <div class="header-text">
                     <h1>{siteConfig.fullName}</h1>
-                    <p class="title">{siteConfig.role}</p>
+                    <p class="title">{biographyData.profile.headerRole}</p>
                 </div>
             </div>
         </header>
