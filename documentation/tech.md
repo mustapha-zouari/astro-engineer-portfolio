@@ -61,6 +61,16 @@ Published articles need a positive numeric `id` and `locked: false`. Locked draf
 - Add route-level pages under `src/pages`.
 - Add static assets under `public` and reference them by root path or filename.
 
+## ✅ Regression Checks
+
+`scripts/check-parity.mjs` compares a built site against a baseline build:
+
+```bash
+npm run check:parity -- <baseline-dist> dist
+```
+
+It checks HTML routes, page structure, visible text, metadata, links, and public assets. Build-generated scoped style hashes, stylesheet filenames, and minified script contents are ignored.
+
 ## ✅ Continuous Integration
 
 The repository includes `.github/workflows/build.yml`. It runs on pushes and pull requests to `main`, installs dependencies with `npm ci`, checks formatting, and builds the Astro site.

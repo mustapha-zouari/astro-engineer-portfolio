@@ -40,8 +40,9 @@ const {
             const darkClass = 'dark';
             const localStorageUserThemeKey = 'user-theme-preference';
             const previousTheme = window.localStorage.getItem(localStorageUserThemeKey);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-            if (previousTheme === 'DARK') {
+            if (previousTheme === 'DARK' || (previousTheme === null && prefersDark)) {
                 document.documentElement.classList.add(darkClass);
             }
         </script>

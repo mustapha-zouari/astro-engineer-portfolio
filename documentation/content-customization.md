@@ -25,7 +25,7 @@ Use a single `.ts` file for compact domains. Use a directory package when a doma
 Edit `src/data/site.ts` for cross-site values:
 
 - `firstName`, `lastName`, `fullName`, `role`, `title`, `description`, `author`, and `keywords`
-- `siteUrl` for your production URL
+- `siteUrl` for your production URL, used by `astro.config.mjs` as the canonical site URL
 - `profileImage`, `profileImageAlt`, `resumePath`, and `resumeDownloadName`
 - `navigation` labels and links
 - `openToWork` and `openToWorkLabel` for the optional profile badge
@@ -71,7 +71,7 @@ The sample includes common contact types: email, phone, LinkedIn, GitHub, and Ca
 
 Biography data is larger, so it lives in `src/data/biography`.
 
-- `profile.ts`: page title suffix, description prefix, tab labels, section headings, and resume download labels
+- `profile.ts`: page title suffix, description prefix and role, CV header role, tab labels, section headings, and resume download labels
 - `experience.ts`: work history
 - `education.ts`: education and certifications
 - `expertise.ts`: skill groups and proficiency levels

@@ -16,7 +16,7 @@ const tabItems = [
         <div class="tabs-nav">
             {
                 tabItems.map((tab, index) => (
-                    <button class={`tab-btn ${index === 0 ? 'active' : ''}`} data-tab={tab.id}>
+                    <button class:list={['tab-btn', { active: index === 0 }]} data-tab={tab.id}>
                         {tab.label}
                     </button>
                 ))
@@ -175,8 +175,7 @@ const tabItems = [
                 download={siteConfig.resumeDownloadName}
                 class="download-btn"
                 aria-label={biographyData.profile.downloadAriaLabel}
-            >
-                📄 {biographyData.profile.downloadLabel}</a
+                >📄 {biographyData.profile.downloadLabel}</a
             >
         </div>
     </div>
