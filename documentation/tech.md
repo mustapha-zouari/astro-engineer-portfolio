@@ -75,4 +75,6 @@ It checks HTML routes, page structure, visible text, metadata, links, and public
 
 The repository includes `.github/workflows/build.yml`. It runs on pushes and pull requests to `main`, installs dependencies with `npm ci`, checks formatting, and builds the Astro site.
 
-This workflow validates the template only. It does not deploy the site.
+`.github/workflows/deploy.yml` deploys the built site to Cloudflare Pages on pushes to `main` and manual runs. Deployment is skipped until the required secrets and project variable are configured. See [Cloudflare Pages deployment](deployment.md).
+
+These workflows validate and deploy the site. They do not manage DNS or custom domains.

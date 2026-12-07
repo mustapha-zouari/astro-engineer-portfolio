@@ -23,6 +23,7 @@ Use this guide when improving the template after the initial setup.
 - Update `README.md` when adding or removing major documentation.
 - Update `documentation/content-customization.md` when data files move.
 - Update `documentation/blog-authoring.md` when blog frontmatter or routing changes.
+- Update `documentation/deployment.md` when deployment configuration changes.
 - Update `documentation/tech.md` when project structure or technical choices change.
 
 ## 🔍 Validation

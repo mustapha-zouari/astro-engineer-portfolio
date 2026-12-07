@@ -23,7 +23,8 @@ This is an Astro portfolio and blog template. The site is static, with portfolio
 - `src/styles/global.css` contains global design tokens, base styles, and shared layout/card utilities.
 - `src/content/blog` contains Markdown blog articles.
 - `public` contains static assets referenced by URL or filename, including profile image, logos, resume PDF, and favicon.
-- `documentation` contains user-facing customization, blog authoring, technology, architecture, and contribution guides.
+- `documentation` contains user-facing customization, blog authoring, deployment, technology, architecture, and contribution guides.
+- `.github/workflows` contains build checks and the Cloudflare Pages deployment workflow.
 
 ## Coding Conventions
 
