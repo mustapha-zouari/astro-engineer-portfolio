@@ -12,6 +12,7 @@ Live design reference: https://mustapha-zouari.com
 - Contact footer with configurable links
 - Light/dark theme toggle and responsive navigation
 - Static asset support through the `public` folder
+- Optional Cloudflare Pages deployment workflow
 
 ## 🚀 Getting Started
 
@@ -51,6 +52,7 @@ See [documentation/content-customization.md](documentation/content-customization
 
 - [Content customization](documentation/content-customization.md): where to edit portfolio text, structured data, and static assets.
 - [Blog authoring](documentation/blog-authoring.md): how to add, draft, and publish blog articles.
+- [Cloudflare Pages deployment](documentation/deployment.md): configure secrets and deploy from GitHub Actions.
 - [Technology and architecture](documentation/tech.md): project structure, data flow, and technical choices.
 - [Contributing](documentation/contributing.md): quality rules for future changes.
 - [Roadmap](documentation/roadmap.md): future contribution ideas such as SEO, LinkedIn import, and internationalization.
@@ -77,6 +79,6 @@ Set `locked: true` for a draft or teaser. Locked posts can appear in the blog li
 
 ## 🧩 Create A Site From This Template
 
-On GitHub, click `Use this template`, create your repository, then update the data files and static assets. After customization, run `npm run build` before deploying to your preferred static hosting provider.
+On GitHub, click `Use this template`, create your repository, then update the data files and static assets. After customization, run `npm run build` before deploying.
 
-A build-only GitHub Actions workflow is included to run formatting and Astro build checks on pushes and pull requests to `main`. No deployment workflow is included by default.
+The included GitHub Actions workflows run formatting and build checks on pushes and pull requests to `main`, and deploy to Cloudflare Pages on pushes to `main`. The deploy workflow skips until the Cloudflare secrets and project variable are configured. See [documentation/deployment.md](documentation/deployment.md).
