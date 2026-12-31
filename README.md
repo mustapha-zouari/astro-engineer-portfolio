@@ -15,8 +15,10 @@ Live design reference: https://mustapha-zouari.com
 
 ## 🚀 Getting Started
 
+Use Node.js `^22.12.0 || ^24.0.0` and npm `>=9.6.5`. Prefer the latest patched release on either supported LTS line. For reproducible local and CI builds, `.nvmrc` and `.node-version` pin 22.24.0. Run `npm ci` after cloning.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -79,4 +81,8 @@ Set `locked: true` for a draft or teaser. Locked posts can appear in the blog li
 
 On GitHub, click `Use this template`, create your repository, then update the data files and static assets. After customization, run `npm run build` before deploying to your preferred static hosting provider.
 
-A build-only GitHub Actions workflow is included to run formatting and Astro build checks on pushes and pull requests to `main`. No deployment workflow is included by default.
+A build-only GitHub Actions workflow is included to run formatting, tests and Astro build checks on pushes and pull requests to `main`. No deployment workflow is included by default.
+
+## Cloudflare Pages
+
+Connect the repository through [Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/). Set production to `main`, build with `npm run build` from the repository root and publish `dist`. Match `NODE_VERSION` to `.node-version` for preview and production. Enable branch previews and inspect the PR deployment before merging. Add your domain in **Custom domains**, follow the DNS instructions and set `siteUrl` in `src/data/site.ts` to the final HTTPS origin. Git integration needs no Cloudflare token in GitHub Actions.

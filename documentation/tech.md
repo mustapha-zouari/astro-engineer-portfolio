@@ -63,7 +63,9 @@ Published articles need a positive numeric `id` and `locked: false`. Locked draf
 
 ## ✅ Regression Checks
 
-`scripts/check-parity.mjs` compares a built site against a baseline build:
+Use exact parity for output-preserving refactors only. Posts and SEO changes intentionally alter output. Check appearance and interaction in a browser separately. See [Contributing](contributing.md) for a fresh baseline.
+
+`scripts/check-parity.mjs` uses the direct development dependency `parse5` and compares a built site against a baseline build:
 
 ```bash
 npm run check:parity -- <baseline-dist> dist
@@ -73,6 +75,6 @@ It checks HTML routes, page structure, visible text, metadata, links, and public
 
 ## ✅ Continuous Integration
 
-The repository includes `.github/workflows/build.yml`. It runs on pushes and pull requests to `main`, installs dependencies with `npm ci`, checks formatting, and builds the Astro site.
+The repository includes `.github/workflows/build.yml`. It runs on pushes and pull requests to `main`, installs dependencies with `npm ci`, checks formatting, runs tests and builds the Astro site.
 
 This workflow validates the template only. It does not deploy the site.

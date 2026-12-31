@@ -27,19 +27,25 @@ Use this guide when improving the template after the initial setup.
 
 ## 🔍 Validation
 
+Verify paths, schema, commands and included workflows against the current source. Distinguish supported dependency ranges in the manifest and lockfile from exact tested Node pins. Run copyable examples with generic data and separate optional hosting setup from built-in CI.
+
 Run these checks before finishing a change:
 
 ```bash
 npm run format:check
+npm test
 npm run build
 ```
 
 When a change should not alter the rendered site, keep a baseline build and compare:
 
 ```bash
-npm run check:parity -- <baseline-dist> dist
+# Before editing, in the same shell
+npm run build && baseline=$(mktemp -d) && cp -R dist/. "$baseline/"
+# After editing
+npm run build && npm run check:parity -- "$baseline" dist
 ```
 
 For content or template cleanup, also search for personal references and stale file names.
 
-The GitHub Actions workflow in `.github/workflows/build.yml` runs the same formatting and build checks on pushes and pull requests to `main`.
+The GitHub Actions workflow in `.github/workflows/build.yml` runs the same formatting, tests and build checks on pushes and pull requests to `main`.

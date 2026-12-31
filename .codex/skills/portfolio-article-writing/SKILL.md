@@ -79,3 +79,9 @@ Reference them from Markdown with root-relative paths:
 ```md
 ![Architecture diagram](/blog/my-article/architecture.svg)
 ```
+
+## Verify before publishing
+
+Verify paths, schema, commands and included workflows against the current source. Distinguish supported dependency ranges in the manifest and lockfile from exact tested Node pins. Run copyable examples with generic data and separate optional hosting setup from built-in CI.
+
+Duplicate published IDs fail the build. A locked entry is a public teaser without a detail route. Its Markdown remains readable in a public repository. Keep confidential drafts elsewhere.

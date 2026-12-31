@@ -10,6 +10,9 @@ interface Props {
     title?: string;
     description?: string;
     author?: string;
+    article?: boolean;
+    publishedAt?: Date;
+    noindex?: boolean;
     keywords?: string;
 }
 
@@ -17,8 +20,13 @@ const {
     title = siteConfig.title,
     description = siteConfig.description,
     author = siteConfig.author,
+    article,
+    publishedAt,
+    noindex,
     keywords = siteConfig.keywords,
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const image = new URL(siteConfig.profileImage, Astro.site);
 ---
 
 <!doctype html>
@@ -32,6 +40,33 @@ const {
         <meta name="description" content={description} />
         <meta name="author" content={author} />
         <meta name="keywords" content={keywords} />
+
+        {
+            noindex ? (
+                <meta name="robots" content="noindex" />
+            ) : (
+                <>
+                    <link rel="canonical" href={canonical.href} />
+                    <meta property="og:url" content={canonical.href} />
+                    <meta property="og:site_name" content={siteConfig.title} />
+                    <meta property="og:type" content={article ? 'article' : 'website'} />
+                    <meta property="og:title" content={title} />
+                    <meta property="og:description" content={description} />
+                    <meta property="og:image" content={image.href} />
+                    <meta property="og:image:alt" content={siteConfig.profileImageAlt} />
+                    <meta name="twitter:card" content="summary" />
+                    <meta name="twitter:title" content={title} />
+                    <meta name="twitter:description" content={description} />
+                    <meta name="twitter:image" content={image.href} />
+                    {publishedAt && (
+                        <meta
+                            property="article:published_time"
+                            content={publishedAt.toISOString()}
+                        />
+                    )}
+                </>
+            )
+        }
 
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
