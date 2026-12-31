@@ -67,3 +67,9 @@ Keep image filenames descriptive and avoid spaces.
 - Check that `id` is unique.
 - Check that `title` and `description` read well in a blog card.
 - Run `npm run build`.
+
+## Verify before publishing
+
+Verify paths, schema, commands and included workflows against the current source. Distinguish supported dependency ranges in the manifest and lockfile from exact tested Node pins. Run copyable examples with generic data and separate optional hosting setup from built-in CI.
+
+Duplicate published IDs fail the build. A locked entry is a public teaser without a detail route. Its Markdown remains readable in a public repository. Keep confidential drafts elsewhere.

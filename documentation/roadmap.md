@@ -6,11 +6,7 @@ This roadmap lists useful contribution directions for the template. Items are in
 
 Make the template easier to discover and share.
 
-- Add stronger default metadata for pages and articles.
-- Add Open Graph and social preview metadata.
-- Add canonical URL support.
 - Add structured data where it helps portfolio and article pages.
-- Document SEO customization in `documentation/content-customization.md`.
 
 ## 🔗 Auto-Customization From LinkedIn
 

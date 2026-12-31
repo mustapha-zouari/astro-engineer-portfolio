@@ -29,5 +29,8 @@ jobs:
             - name: Check formatting
               run: npm run format:check
 
+            - name: Test published IDs
+              run: npm test
+
             - name: Build site
               run: npm run build

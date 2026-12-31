@@ -125,3 +125,9 @@ Default assets:
 - `public/favicon.svg`
 
 You can replace these files directly and keep the same config paths. If you rename files, update the matching path in `src/data/site.ts` or icon filename in the biography domain files.
+
+## Search and sharing
+
+Set `siteUrl` to the production HTTPS origin. Canonicals, Open Graph URLs and the sitemap use it even on previews. Set `profileImage` and `profileImageAlt` for sharing. Prefer a PNG or JPEG for social clients that skip SVG. Check the page title and description in the generated head and the publication time on dated articles.
+
+`/robots.txt` allows crawling and links to `/sitemap.xml`. Keep the static paths in `src/pages/sitemap.xml.ts` current when adding pages. Published article paths are derived automatically. Locked entries and the noindex `404.html` are excluded. Test a missing URL for HTTP 404 on your host.

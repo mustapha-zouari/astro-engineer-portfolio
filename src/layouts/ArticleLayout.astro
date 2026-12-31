@@ -26,7 +26,13 @@ const formattedDate = publishedAt
     : undefined;
 ---
 
-<MainLayout title={title} description={description ?? title} keywords={tags.join(', ')}>
+<MainLayout
+    article
+    publishedAt={publishedAt}
+    title={title}
+    description={description ?? title}
+    keywords={tags.join(', ')}
+>
     <article class="article-page">
         <header class="article-header content-wrapper">
             <h1>{title}</h1>
