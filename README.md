@@ -31,6 +31,8 @@ npm run preview
 
 ## Start from a CV PDF
 
+[Watch the CV import tutorial](documentation/assets/cv-guide.mp4) · 2 min 59 s · Silent MP4 with English captions. Follow a sample CV through review and local preview, then see the steps for publishing with Cloudflare Pages.
+
 After `npm ci`, install Poppler's `pdftotext` with `-tsv` support and keep your text-based PDF outside the project. For example, place `resume.pdf` one directory above the repository.
 
 ```bash
