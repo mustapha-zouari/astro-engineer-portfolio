@@ -1,5 +1,5 @@
-import { educationList } from './biography/education';
-import { experienceList } from './biography/experience';
+import { cv } from './cv';
+import { biographyData } from './biography';
 
 export interface CareerHighlight {
     category: string;
@@ -7,30 +7,33 @@ export interface CareerHighlight {
     values: { title: string; subtitle: string; fromDate: string; toDate: string }[];
 }
 
-const educationHighlights = educationList.map((education) => ({
+const educationHighlights = biographyData.educationList.map((education) => ({
     title: education.university,
     subtitle: education.degree,
     fromDate: education.fromYear,
     toDate: education.toYear,
 }));
 
-const experienceHighlights = experienceList.map((experience) => ({
+const experienceHighlights = biographyData.experienceList.map((experience) => ({
     title: experience.title,
-    subtitle: experience.team,
+    subtitle: experience.team || experience.enterprise,
     fromDate: experience.fromYear,
     toDate: experience.toYear,
 }));
 
 export const homeData = {
     hero: {
-        heading: 'Welcome to My Portfolio',
+        heading: cv?.name ?? 'Welcome to My Portfolio',
         tagline:
+            cv?.headline ??
             'I design and build reliable web platforms, developer tools, and product experiences.',
     },
     biographyPreview: {
         heading: 'About Me',
         ctaLabel: 'Read Full Biography',
-        resume: `
+        resume:
+            cv?.summary ??
+            `
     Product-minded software engineer with experience building reliable web applications,
     improving delivery workflows, and designing maintainable systems.
     I enjoy turning complex requirements into simple interfaces and sharing practical

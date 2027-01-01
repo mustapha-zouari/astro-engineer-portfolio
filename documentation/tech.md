@@ -30,6 +30,8 @@ src/data/biography/*      -> biography/CV domain data
 
 Components import the data they render. Personal portfolio text should stay in `src/data`, not inside `.astro` components.
 
+The optional [CV import](content-customization.md#import-a-cv) uses Poppler locally. The CLI and build share the strict Zod schema in `src/lib/cv.mjs`. The adapter in `src/data/cv.ts` maps reviewed JSON into `ProfessionalExperience` and `Education`. The default `null` keeps the original data active. The home page derives highlights from the same biography lists.
+
 ## 🧭 Routing
 
 - `/` renders `src/pages/index.astro`.

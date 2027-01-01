@@ -29,7 +29,10 @@ jobs:
             - name: Check formatting
               run: npm run format:check
 
-            - name: Test published IDs
+            - name: Install PDF test dependency
+              run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+
+            - name: Test portfolio and published IDs
               run: npm test
 
             - name: Build site

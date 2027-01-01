@@ -16,13 +16,15 @@
         "astro": "astro",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "check:parity": "node scripts/check-parity.mjs"
+        "check:parity": "node scripts/check-parity.mjs",
+        "cv": "node scripts/cv.mjs"
     },
     "dependencies": {
         "@iconify-json/logos": "^1.2.10",
         "@iconify-json/mdi": "^1.2.3",
         "astro": "^6.4.4",
-        "astro-icon": "^1.1.5"
+        "astro-icon": "^1.1.5",
+        "zod": "^4.4.3"
     },
     "devDependencies": {
         "parse5": "^7.3.0",

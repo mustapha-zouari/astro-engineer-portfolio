@@ -1,6 +1,61 @@
 # Content Customization
 
-This template keeps portfolio content in typed TypeScript files instead of YAML or JSON. Blog article bodies use Markdown because they are long-form content.
+This template keeps portfolio content in typed TypeScript files with an optional reviewed CV in JSON. Blog article bodies use Markdown because they are long-form content.
+
+## Import a CV
+
+### Prepare a private draft
+
+Install Poppler with `brew install poppler` on macOS or `sudo apt install poppler-utils` on Debian/Ubuntu. On Windows, use WSL with the Ubuntu package or put a compatible Poppler `pdftotext.exe` on PATH. Check `pdftotext -v`. After setup, extraction and validation run offline.
+
+Keep the PDF in a private folder outside the repository. Files in `public/` ship with the site. Use a trusted, selectable-text PDF up to 15 MiB. For a safe trial, run the following commands from the repository root in a fresh checkout.
+
+```bash
+cp tests/fixtures/sample.pdf ../sample.pdf
+npm run cv -- ../sample.pdf
+```
+
+The sample represents Morgan Vale, a fictional platform engineer. Expect two roles, one degree, four skills and one certification. The command writes only `../sample.portfolio.json` next to the PDF and reports gaps. It refuses to overwrite an existing draft. Rename the draft to keep it before repeating the import.
+
+### Review before applying
+
+Open the draft in your editor. Compare it against the PDF, including employer and title order. Correct any omissions, move misplaced lines and remove anything you would not publish. The filter skips common contact and address patterns but cannot recognize every format. Never commit the source PDF or an unreviewed draft. Extraction keeps no separate raw text file.
+
+- Check `name`, `headline` and `summary`. All three are required.
+- Include at least one complete experience or education entry. Use four-digit years and `Present` for ongoing entries. Set unused lists to `[]`. Leave `team` empty if unknown.
+- Keep `skills` and `certifications` as lists of verified labels. The site displays these without scores.
+- Leave `showExistingContacts`, `showExistingResume` and `showExistingExtras` false until you have reviewed the existing contact links, public resume, languages and interests. These switches display existing content. Enter any public contact methods yourself in `src/data/contact.ts`. Hiding a link does not remove the linked file from `public/`.
+
+For example, a single entry inside `experience` looks like this.
+
+```json
+{
+    "fromYear": "2019",
+    "toYear": "2022",
+    "title": "Developer",
+    "enterprise": "Sample Studio",
+    "team": "",
+    "tasks": ["Created internal tools for the customer support team."]
+}
+```
+
+### Preview and undo
+
+```bash
+npm run cv -- --apply ../sample.portfolio.json
+git diff -- src/data/cv.json
+npm run dev
+```
+
+Check the home page, biography tabs and blog. Review your production URL, profile picture and assets separately. Stop the dev server and run `npm test`, `npm run format:check` and `npm run build` before committing. Applying neither commits nor deploys. Once committed, the entire JSON is visible to anyone with repository access.
+
+Applying changes only `src/data/cv.json`. A populated file takes precedence over the default identity, metadata, home copy, experience, education and expertise. To update an existing import, merge reviewed changes into the JSON manually. To restore the TypeScript values, keep a private copy of your work and set the entire file to `null`.
+
+### Difficult layouts
+
+The importer assumes a name and headline on separate lines, then English or French section headings such as `Summary`, `Expérience professionnelle`, `Education`, `Skills` and `Certifications`. It recognizes `Developer | Sample Studio | 2019 - 2022` and stacked title, organization and date lines. It keeps years, reads bullet points as tasks and splits skills at commas, semicolons, pipes or bullets.
+
+Columns, repeated headers, wrapped descriptions, unconventional headings and date formats can produce omissions or wrong associations. Review even when there are no warnings. Scans need local OCR first. For a manual start without Poppler, run `npm run cv -- --blank` to create `../blank.portfolio.json`. Remove unused example rows. An optional offline assistant can map redacted facts into this structure. Ask it to leave unknown fields empty, preserve exact wording and flag uncertainty. Keep the same human review and apply step.
 
 ## 🧭 Content Model
 

@@ -8,14 +8,13 @@ Make the template easier to discover and share.
 
 - Add structured data where it helps portfolio and article pages.
 
-## 🔗 Auto-Customization From LinkedIn
+## CV import
 
-Explore ways to help users bootstrap portfolio content from an existing LinkedIn profile.
+The [local PDF importer](content-customization.md#import-a-cv) supports reviewed, text-based resumes.
 
-- Define an import format for profile, experience, education, and skills.
-- Add a safe local script or documented workflow for generating `src/data` files.
-- Keep user review required before replacing content.
-- Avoid storing credentials or scraping private content.
+- Improve reading order for multi-column layouts using synthetic fixtures.
+- Add a side-by-side editor for comparing a new draft with existing data.
+- Explore optional offline OCR and additional languages while preserving explicit review.
 
 ## 🌍 Internationalization
 

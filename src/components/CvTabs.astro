@@ -1,14 +1,37 @@
 ---
+import { cv } from '../data/cv';
 import { Icon } from 'astro-icon/components';
 import { biographyData } from '../data/biography';
 import { siteConfig } from '../data/site';
 
+const lists = cv
+    ? [
+          { title: 'Skills', items: cv.skills },
+          { title: 'Certifications', items: cv.certifications },
+      ].filter((group) => group.items.length)
+    : [];
 const tabItems = [
-    { id: 'experience', label: biographyData.profile.tabs.experience },
-    { id: 'education', label: biographyData.profile.tabs.education },
-    { id: 'expertise', label: biographyData.profile.tabs.expertise },
-    { id: 'others', label: biographyData.profile.tabs.others },
-];
+    {
+        id: 'experience',
+        visible: biographyData.experienceList.length,
+        label: biographyData.profile.tabs.experience,
+    },
+    {
+        id: 'education',
+        visible: biographyData.educationList.length,
+        label: biographyData.profile.tabs.education,
+    },
+    {
+        id: 'expertise',
+        visible: lists.length || biographyData.expertiseList.length,
+        label: biographyData.profile.tabs.expertise,
+    },
+    {
+        id: 'others',
+        visible: !cv || cv.showExistingExtras,
+        label: biographyData.profile.tabs.others,
+    },
+].filter((tab) => tab.visible);
 ---
 
 <section class="cv-tabs-section">
@@ -24,7 +47,10 @@ const tabItems = [
         </div>
 
         <div class="tabs-content">
-            <section class="tab-panel active" id="experience">
+            <section
+                class:list={['tab-panel', { active: tabItems[0]?.id === 'experience' }]}
+                id="experience"
+            >
                 {
                     biographyData.experienceList.map((exp) => (
                         <div class="card">
@@ -36,7 +62,7 @@ const tabItems = [
                                         </span>
                                         <h3>{exp.title}</h3>
                                         <p class="company">
-                                            {exp.enterprise}, {exp.team}
+                                            {[exp.enterprise, exp.team].filter(Boolean).join(', ')}
                                         </p>
                                     </div>
                                     {exp.icon && (
@@ -65,7 +91,10 @@ const tabItems = [
                 }
             </section>
 
-            <section class="tab-panel" id="education">
+            <section
+                class:list={['tab-panel', { active: tabItems[0]?.id === 'education' }]}
+                id="education"
+            >
                 {
                     biographyData.educationList.map((edu) => (
                         <div class="card">
@@ -101,6 +130,24 @@ const tabItems = [
 
             <section class="tab-panel" id="expertise">
                 {
+                    lists.map((group) => (
+                        <div class="card">
+                            <>
+                                <div class="card-header">
+                                    <h3>{group.title}</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="keywords">
+                                        {group.items.map((item) => (
+                                            <span class="keyword">{item}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </>
+                        </div>
+                    ))
+                }
+                {
                     biographyData.expertiseList.map((expertise) => (
                         <div class="card">
                             <div class="card-header">
@@ -132,52 +179,57 @@ const tabItems = [
                 }
             </section>
 
-            <section class="tab-panel" id="others">
-                <div class="card">
-                    <div class="card-header">
-                        <h3>{biographyData.profile.languagesHeading}</h3>
-                    </div>
-                    <div class="card-body">
-                        <ul>
-                            {
-                                biographyData.extras.languages.map((lang) => (
-                                    <li>
-                                        {lang.type} - <span class="level">{lang.level}</span>
-                                    </li>
-                                ))
-                            }
-                        </ul>
-                    </div>
-                </div>
+            {
+                (!cv || cv.showExistingExtras) && (
+                    <section class="tab-panel" id="others">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>{biographyData.profile.languagesHeading}</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    {biographyData.extras.languages.map((lang) => (
+                                        <li>
+                                            {lang.type} - <span class="level">{lang.level}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <h3>{biographyData.profile.interestsHeading}</h3>
-                    </div>
-                    <div class="card-body">
-                        <ul>
-                            {
-                                biographyData.extras.interests.map((interest) => (
-                                    <li>
-                                        {interest.icon} {interest.title}
-                                    </li>
-                                ))
-                            }
-                        </ul>
-                    </div>
-                </div>
-            </section>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>{biographyData.profile.interestsHeading}</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    {biographyData.extras.interests.map((interest) => (
+                                        <li>
+                                            {interest.icon} {interest.title}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                )
+            }
         </div>
 
-        <div class="download-section">
-            <a
-                href={siteConfig.resumePath}
-                download={siteConfig.resumeDownloadName}
-                class="download-btn"
-                aria-label={biographyData.profile.downloadAriaLabel}
-                >📄 {biographyData.profile.downloadLabel}</a
-            >
-        </div>
+        {
+            (!cv || cv.showExistingResume) && (
+                <div class="download-section">
+                    <a
+                        href={siteConfig.resumePath}
+                        download={siteConfig.resumeDownloadName}
+                        class="download-btn"
+                        aria-label={biographyData.profile.downloadAriaLabel}
+                    >
+                        📄 {biographyData.profile.downloadLabel}
+                    </a>
+                </div>
+            )
+        }
     </div>
 </section>
 
