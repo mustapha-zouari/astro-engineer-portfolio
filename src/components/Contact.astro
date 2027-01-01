@@ -1,31 +1,33 @@
 ---
+import { cv } from '../data/cv';
 import { contactData } from '../data/contact';
 import { siteConfig } from '../data/site';
 ---
 
 <footer id="contact" class="contact-footer" data-contact-section>
     <div class="contact-container">
-        <h2>{contactData.heading}</h2>
+        {(!cv || cv.showExistingContacts) && <h2>{contactData.heading}</h2>}
         <ul class="contact-links">
             {
-                contactData.links.map((contactLink) => (
-                    <li>
-                        <a
-                            href={contactLink.uri}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-contact-link={contactLink.label.toLowerCase()}
-                        >
-                            <div class="icon-wrapper">
-                                <span class="icon">{contactLink.icon}</span>
-                            </div>
-                            <div class="info" id={contactLink.label.toLowerCase()}>
-                                <span class="label">{contactLink.label}</span>
-                                <span class="value">{contactLink.value}</span>
-                            </div>
-                        </a>
-                    </li>
-                ))
+                (!cv || cv.showExistingContacts) &&
+                    contactData.links.map((contactLink) => (
+                        <li>
+                            <a
+                                href={contactLink.uri}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-contact-link={contactLink.label.toLowerCase()}
+                            >
+                                <div class="icon-wrapper">
+                                    <span class="icon">{contactLink.icon}</span>
+                                </div>
+                                <div class="info" id={contactLink.label.toLowerCase()}>
+                                    <span class="label">{contactLink.label}</span>
+                                    <span class="value">{contactLink.value}</span>
+                                </div>
+                            </a>
+                        </li>
+                    ))
             }
         </ul>
         <p class="copyright">

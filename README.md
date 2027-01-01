@@ -29,6 +29,25 @@ npm run build
 npm run preview
 ```
 
+## Start from a CV PDF
+
+[Watch the CV import tutorial](documentation/assets/cv-guide.mp4) · 2 min 59 s · Silent MP4 with English captions. Follow a sample CV through review and local preview, then see the steps for publishing with Cloudflare Pages.
+
+After `npm ci`, install Poppler's `pdftotext` with `-tsv` support and keep your text-based PDF outside the project. For example, place `resume.pdf` one directory above the repository.
+
+```bash
+npm run cv -- "../resume.pdf"
+```
+
+The importer reads common single and two-column layouts. Open `../resume.portfolio.json`, compare it with your CV and fill in missing facts. Check every field for private details. Nothing changes on the site until you apply the reviewed draft.
+
+```bash
+npm run cv -- --apply "../resume.portfolio.json"
+npm run dev
+```
+
+The importer runs locally without LinkedIn, an AI service or an API key. Applying selects the reviewed profile for display and keeps the original TypeScript files and blog posts intact. Read the [setup, example and recovery guide](documentation/content-customization.md#import-a-cv) before committing.
+
 ## 🧭 Customize The Portfolio
 
 Most content lives in page/domain-oriented TypeScript data files under `src/data`.
@@ -55,7 +74,7 @@ See [documentation/content-customization.md](documentation/content-customization
 - [Blog authoring](documentation/blog-authoring.md): how to add, draft, and publish blog articles.
 - [Technology and architecture](documentation/tech.md): project structure, data flow, and technical choices.
 - [Contributing](documentation/contributing.md): quality rules for future changes.
-- [Roadmap](documentation/roadmap.md): future contribution ideas such as SEO, LinkedIn import, and internationalization.
+- [Roadmap](documentation/roadmap.md): future contribution ideas such as SEO, CV import improvements, and internationalization.
 
 ## ✍️ Blog Content
 
