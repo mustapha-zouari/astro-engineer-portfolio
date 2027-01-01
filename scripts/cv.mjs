@@ -10,7 +10,7 @@ import {
 import { resolve, relative, isAbsolute, sep } from 'node:path';
 import { format } from 'prettier';
 import { validateCv } from '../src/lib/cv.mjs';
-import { parseCv } from './parse-cv.mjs';
+import { parsePdf } from './parse-cv.mjs';
 
 function extract(file) {
     if (
@@ -20,17 +20,17 @@ function extract(file) {
     )
         throw new Error('Choose a local PDF under 15 MB.');
     try {
-        return execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', file, '-'], {
+        return execFileSync('pdftotext', ['-tsv', '-enc', 'UTF-8', file, '-'], {
             encoding: 'utf8',
             timeout: 15000,
-            maxBuffer: 512 * 1024,
+            maxBuffer: 4 * 1024 * 1024,
             stdio: ['ignore', 'pipe', 'pipe'],
         });
     } catch (error) {
         throw new Error(
             error.code === 'ENOENT'
                 ? 'Install Poppler (pdftotext) or use --blank.'
-                : 'Cannot read PDF. Check encryption, file size and document integrity.'
+                : 'Cannot read PDF. Check pdftotext -tsv support, encryption, size and document integrity.'
         );
     }
 }
@@ -94,19 +94,21 @@ async function run(args) {
                   education: [{ degree: '', university: '', fromYear: '', toYear: '' }],
                   skills: [],
                   certifications: [],
+                  languages: [],
+                  interests: [],
                   showExistingContacts: false,
                   showExistingResume: false,
                   showExistingExtras: false,
               },
               warnings: ['Fill required fields and remove unused rows.'],
           }
-        : parseCv(extract(file));
+        : parsePdf(extract(file));
     const output = file.replace(/\.pdf$/i, '.portfolio.json');
     writeFileSync(output, JSON.stringify(draft, null, 4) + '\n', { flag: 'wx', mode: 0o600 });
     console.log('Draft saved:', output);
     if (!blank) {
         console.log(
-            ['experience', 'education', 'skills', 'certifications']
+            ['experience', 'education', 'skills', 'certifications', 'languages', 'interests']
                 .map((key) => key + ' ' + draft[key].length)
                 .join(' · ')
         );
@@ -121,7 +123,7 @@ async function run(args) {
         'Open the JSON and check every field, dates, missing sections and privacy. Remove any private information.'
     );
     console.log(
-        'Applying overrides displayed identity, home text and biography. Existing contacts, extras and resume are hidden unless enabled. Your TypeScript files stay intact.'
+        'Applying overrides displayed identity, home text and biography. Imported languages and interests replace existing extras unless opted out. Existing contact links and resume stay hidden unless enabled. Your TypeScript files stay intact.'
     );
     console.log('After review: npm run cv -- --apply', "'" + output.replaceAll("'", "'\\''") + "'");
 }

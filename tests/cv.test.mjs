@@ -33,6 +33,7 @@ test('stacked French headings, leading dates, bullets and unrated skills', () =>
             fromYear: '2021',
             toYear: 'Present',
             team: '',
+            keyWords: [],
             tasks: ['Tests automatisés'],
         },
     ]);
@@ -128,4 +129,72 @@ test('the CLI refuses PDFs in the project and reports a missing extractor safely
     } finally {
         rmSync(dir, { recursive: true, force: true });
     }
+});
+
+test('two-column PDF keeps sidebars separate from work, education and contact details', (t) => {
+    if (!process.env.CI && spawnSync('pdftotext', ['-v']).error)
+        return t.skip('Poppler unavailable');
+    const dir = mkdtempSync(join(tmpdir(), 'columns-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const pdf = join(dir, 'columns.pdf');
+    writeFileSync(pdf, readFileSync('tests/fixtures/columns.pdf'));
+    const result = spawnSync(process.execPath, ['scripts/cv.mjs', pdf], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Two columns/);
+    const raw = readFileSync(join(dir, 'columns.portfolio.json'), 'utf8');
+    assert.doesNotMatch(raw + result.stdout, /private@example|555|Sample Road/);
+    const cv = validateCv(JSON.parse(raw));
+    assert.equal(cv.name, 'Taylor Reed');
+    assert.equal(cv.experience.length, 2);
+    assert.deepEqual(cv.experience[0], {
+        title: 'Data Engineer',
+        enterprise: 'Demo Works',
+        team: 'Metrics Team',
+        keyWords: ['Internal Toolkit', 'SQL'],
+        fromYear: '2022',
+        toYear: 'Present',
+        tasks: [
+            'Built a dashboard for weekly reports and maintained data pipelines.',
+            'Provided technical contact for partner teams.',
+        ],
+    });
+    assert.equal(cv.experience[1].toYear, '2022');
+    assert.deepEqual(cv.education, [
+        {
+            degree: 'Dual degree, Applied Science',
+            university: 'Sample College, Example City',
+            fromYear: '2014',
+            toYear: '2018',
+        },
+    ]);
+    assert.deepEqual(cv.skills, [
+        'SQL',
+        'Data Modeling',
+        'Python',
+        'Cross-team Coordination',
+        'Containers (basic)',
+    ]);
+    assert.deepEqual(cv.certifications, ['Example Data Certificate']);
+    assert.deepEqual(cv.languages, ['Spanish – native', 'French']);
+    assert.deepEqual(cv.interests, ['Painting', 'Hiking']);
+});
+
+test('reject timeline, role, language and fragment labels as skills even after editing', () => {
+    const invalid = [
+        '2024 – Present',
+        'Technical Lead',
+        'Analyst Team',
+        'English – professional',
+        '(basic)',
+        'fragment.',
+        'Software Engineer',
+    ];
+    const { draft, warnings } = parseCv(
+        stacked + 'Skills\n' + invalid.join('\n') + '\nKOTLIN, Kotlin\nAtelier Exemple'
+    );
+    assert.ok(warnings.some((w) => w.includes('Uncertain skill')));
+    assert.deepEqual(draft.skills, ['Kotlin', 'SQL']);
+    for (const skill of invalid)
+        assert.throws(() => validateCv({ ...draft, skills: [skill] }), /skill label/);
+    assert.throws(() => validateCv({ ...draft, skills: ['SQL', 'sql'] }), /duplicate/);
 });

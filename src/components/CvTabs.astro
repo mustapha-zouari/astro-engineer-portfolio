@@ -10,6 +10,13 @@ const lists = cv
           { title: 'Certifications', items: cv.certifications },
       ].filter((group) => group.items.length)
     : [];
+const importedExtras =
+    cv && !cv.showExistingExtras
+        ? [
+              { title: biographyData.profile.languagesHeading, items: cv.languages },
+              { title: biographyData.profile.interestsHeading, items: cv.interests },
+          ].filter((group) => group.items.length)
+        : [];
 const tabItems = [
     {
         id: 'experience',
@@ -28,7 +35,7 @@ const tabItems = [
     },
     {
         id: 'others',
-        visible: !cv || cv.showExistingExtras,
+        visible: !cv || cv.showExistingExtras || importedExtras.length,
         label: biographyData.profile.tabs.others,
     },
 ].filter((tab) => tab.visible);
@@ -179,6 +186,26 @@ const tabItems = [
                 }
             </section>
 
+            {
+                importedExtras.length > 0 && (
+                    <section class="tab-panel" id="others">
+                        {importedExtras.map((group) => (
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>{group.title}</h3>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        {group.items.map((item) => (
+                                            <li>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        ))}
+                    </section>
+                )
+            }
             {
                 (!cv || cv.showExistingExtras) && (
                     <section class="tab-panel" id="others">

@@ -4,7 +4,7 @@ import type { ProfessionalExperience, Education } from './biography/types';
 
 export const cv = raw === null ? null : validateCv(raw);
 export const importedExperience: ProfessionalExperience[] | undefined = cv?.experience.map(
-    (role) => ({ ...role, icon: '', keyWords: [] })
+    (role) => ({ ...role, icon: '' })
 );
 export const importedEducation: Education[] | undefined = cv?.education.map((degree) => ({
     ...degree,

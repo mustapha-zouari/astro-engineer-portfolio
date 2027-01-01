@@ -12,7 +12,7 @@ Make the template easier to discover and share.
 
 The [local PDF importer](content-customization.md#import-a-cv) supports reviewed, text-based resumes.
 
-- Improve reading order for multi-column layouts using synthetic fixtures.
+- Extend single and two-column detection to changing layouts across pages.
 - Add a side-by-side editor for comparing a new draft with existing data.
 - Explore optional offline OCR and additional languages while preserving explicit review.
 

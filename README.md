@@ -31,13 +31,13 @@ npm run preview
 
 ## Start from a CV PDF
 
-After `npm ci`, install Poppler's `pdftotext` and keep your text-based PDF outside the project. For example, place `resume.pdf` one directory above the repository.
+After `npm ci`, install Poppler's `pdftotext` with `-tsv` support and keep your text-based PDF outside the project. For example, place `resume.pdf` one directory above the repository.
 
 ```bash
 npm run cv -- "../resume.pdf"
 ```
 
-Open `../resume.portfolio.json`, compare it with your CV and fill in missing facts. Check every field for private details. Nothing changes on the site until you apply the reviewed draft.
+The importer reads common single and two-column layouts. Open `../resume.portfolio.json`, compare it with your CV and fill in missing facts. Check every field for private details. Nothing changes on the site until you apply the reviewed draft.
 
 ```bash
 npm run cv -- --apply "../resume.portfolio.json"
